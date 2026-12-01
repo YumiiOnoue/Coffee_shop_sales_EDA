@@ -152,14 +152,14 @@ Coffee_shop_sales_EDA/
 │   └── Coffee_Shop_Sales.xlsx
 │
 ├── imagens/
-│   ├── visao_geral.jpeg
+│   ├── visao_geral.png
 │   ├── visao_loja.png
 │   └── visao_produto.png
 │
 ├── notebook/
 │   └── analise_exploratoria.ipynb
 │
-├── power_BI/
+├── power_bi/
 │   ├── Coffee_shop_sale.Report/
 │   ├── Coffee_shop_sale.SemanticModel/
 │   └── Coffee_shop_sale.pbip
