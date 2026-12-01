@@ -9,15 +9,21 @@ O projeto conta com um dashboard interativo desenvolvido no **Power BI**, que pe
 **[Acessar o dashboard interativo no Power BI](https://app.powerbi.com/view?r=eyJrIjoiYTRhYjBmNDAtNGFiYS00ODliLWI4MDItMWUyZDlhYzZjMzFiIiwidCI6IjU3NTI5OTdmLTBkODUtNDI0My04ZjgxLTNiYmZlMTI5ODhjYiJ9)**
 
 **Visão Geral**
+
 Apresenta os principais indicadores de vendas e permite acompanhar o desempenho comercial no período analisado.
+
 ![Visão geral do dashboard](./imagens/visao_geral.png)
 
 **Análise por Lojas**
+
 Apresenta o desempenho comercial das lojas, permitindo acompanhar a evolução mensal da receita, identificar as categorias e os produtos que mais contribuem para o faturamento e observar os horários de maior movimento. 
+
 ![Visão das lojas](./imagens/visao_loja.png)
 
 **Análise por Produto**
+
 Explora o desempenho dos produtos e das categorias em relação à receita. 
+
 ![Visão por produto](./imagens/visao_produto.png)
 
 ## Objetivo e perguntas de negócio
