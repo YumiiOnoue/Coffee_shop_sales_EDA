@@ -31,7 +31,16 @@ table medidas
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
-	measure 'Ticket Médio' = [Receita Total]/[Quantidade de Vendas]
+	measure 'Ticket Médio' =
+			
+			AVERAGEX(
+			    SUMMARIZE(
+			        Transactions,
+			        Transactions[store_location],
+			        Transactions[transaction_id]
+			    ),
+			    CALCULATE([Receita Total])
+			)
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: e40fdd0a-924f-4d05-9096-57b53019cf4e
 

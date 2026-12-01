@@ -126,7 +126,7 @@ table Transactions
 		mode: import
 		source =
 				let
-				    Fonte = Excel.Workbook(File.Contents("C:\Users\User\Documents\Coffee_Shop_Sales_EDA\Coffee_Shop_Sales.xlsx"), null, true),
+				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), null, true),
 				    Transactions_Sheet = Fonte{[Item="Transactions",Kind="Sheet"]}[Data],
 				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Transactions_Sheet, [PromoteAllScalars=true]),
 				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"transaction_id", type text}, {"transaction_date", type date}, {"transaction_time", type datetime}, {"transaction_qty", Int64.Type}, {"store_id", type text}, {"store_location", type text}, {"product_id", type text}, {"unit_price", type number}, {"product_category", type text}, {"product_type", type text}, {"product_detail", type text}}),

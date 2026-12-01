@@ -1,0 +1,9 @@
+expression CaminhoArquivo =
+		let
+		    Fonte = "C:\Users\yumi_\Documents\GitHub\Coffee_shop_sales_EDA\data\Coffee_Shop_Sales.xlsx" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
+		in
+		    Fonte
+	lineageTag: ee101351-ae1f-4e29-b9d8-5cd4581e0c98
+
+	annotation PBI_ResultType = Text
+

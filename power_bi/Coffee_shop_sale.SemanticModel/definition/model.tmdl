@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Transactions","medidas"]
+annotation PBI_QueryOrder = ["Transactions","medidas","CaminhoArquivo"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
