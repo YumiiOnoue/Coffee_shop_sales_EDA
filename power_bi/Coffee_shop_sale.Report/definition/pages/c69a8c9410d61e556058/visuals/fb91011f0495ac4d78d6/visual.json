@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Transactions"
+                      "Entity": "dCalendario"
                     }
                   },
-                  "Property": "transaction_date"
+                  "Property": "Mês Nome"
                 }
               },
-              "queryRef": "Transactions.transaction_date.Variation.Hierarquia de datas.Mês",
-              "nativeQueryRef": "transaction_date Mês",
+              "queryRef": "dCalendario.Mês Nome",
+              "nativeQueryRef": "Mês Nome",
               "active": true
             }
           ]

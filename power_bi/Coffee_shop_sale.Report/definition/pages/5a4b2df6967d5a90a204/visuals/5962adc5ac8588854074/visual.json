@@ -268,7 +268,7 @@
                                 "Property": "product_detail"
                               }
                             },
-                            "Function": 3
+                            "Function": 4
                           }
                         }
                       }
@@ -311,6 +311,34 @@
             }
           ]
         }
+      },
+      {
+        "name": "6edc3639ee669e1bd557",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "medidas"
+              }
+            },
+            "Property": "Receita Total"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "701a094247258e9066de",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "medidas"
+              }
+            },
+            "Property": "Quantidade de Vendas"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }
