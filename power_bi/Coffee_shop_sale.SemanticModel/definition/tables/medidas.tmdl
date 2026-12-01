@@ -1,0 +1,70 @@
+table medidas
+	lineageTag: 6653c0f1-bf15-40d1-856d-babe1b39b2e1
+
+	measure 'Produto Mais Vendido' = ```
+			
+			VAR ProdutoMaisVendido = 
+			    TOPN(
+			        1, 
+			        VALUES(Transactions[product_detail]), 
+			        [Quantidade de Vendas], 
+			        DESC
+			    )
+			RETURN
+			    CONCATENATEX(ProdutoMaisVendido, Transactions[product_detail], ", ")
+			```
+		lineageTag: 7070bf9b-66ad-4cd0-b309-22d3e2eef1e8
+
+	measure 'Quantidade de Vendas' = SUM(Transactions[transaction_qty])
+		formatString: 0
+		lineageTag: ced7d507-a379-4118-a8cd-7323c68ed819
+
+	measure 'Receita Média por Tipo Produto' = DIVIDE([Total Receita tipo produto], [Total Tipo Produtos], 0)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: fa67a9e4-70bc-46b9-a65d-edf1f52b3716
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Receita Total' = SUMX(Transactions, Transactions[transaction_qty] * Transactions[unit_price])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: eae1cf29-6ad1-4261-9e42-a2101bd22c0e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Ticket Médio' = [Receita Total]/[Quantidade de Vendas]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e40fdd0a-924f-4d05-9096-57b53019cf4e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Receita tipo produto' = SUMX(Transactions, Transactions[product_type] * Transactions[unit_price])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8f2c2346-7a8d-4da9-8b23-ea056fbbbb48
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Tipo Produtos' = DISTINCTCOUNT(Transactions[product_type])
+		formatString: 0
+		lineageTag: 9e59d877-a2bb-4c84-b998-41c4dc043722
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: f91956f3-c3bd-4b71-ae3c-a40cc1b859de
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition medidas = m
+		mode: import
+		source =
+				let
+				  Origem = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t])
+				in
+				  Origem
+
+	annotation PBI_ResultType = Table
+

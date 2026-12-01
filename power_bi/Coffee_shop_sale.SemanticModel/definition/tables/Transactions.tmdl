@@ -1,0 +1,141 @@
+table Transactions
+	lineageTag: a54b3cb6-706a-436e-8a5f-0a157c22bcc6
+
+	column transaction_id
+		dataType: string
+		lineageTag: 1cabc945-2af6-4307-9192-9e04e422453d
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3c90df25-ec95-44b3-9420-d9a72ff97f6b
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column transaction_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: d3371429-68ce-47de-b768-102a82a3c67f
+		summarizeBy: sum
+		sourceColumn: transaction_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: 0ca9c8e8-d167-4416-ae99-3e6f221b512b
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_location
+		dataType: string
+		lineageTag: a4f0fc07-af7f-427e-90a1-30f52d12febb
+		summarizeBy: none
+		sourceColumn: store_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: fb738219-2ae6-433b-b9b7-7f6fe349fbaf
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9e42d431-5d0e-4869-b19f-e49ff96a7075
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column product_category
+		dataType: string
+		lineageTag: 565a8f29-4aef-4a7d-9b23-fad6ab521bfe
+		summarizeBy: none
+		sourceColumn: product_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type
+		dataType: string
+		lineageTag: b86d3275-1cd9-4f33-af4a-d04fcf013aba
+		summarizeBy: none
+		sourceColumn: product_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_detail
+		dataType: string
+		lineageTag: 4ca2a485-1599-4006-a5b3-a5646b71aec1
+		summarizeBy: none
+		sourceColumn: product_detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'transaction_time.1'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6d6ee074-e837-4f78-ac58-3f6e2b2726fc
+		summarizeBy: none
+		sourceColumn: transaction_time.1
+
+		variation Variation
+			isDefault
+			relationship: 362df930-62ed-4f90-b37a-2b7614a9c199
+			defaultHierarchy: LocalDateTable_bc76f278-1884-41d0-b157-bfd2ec285fea.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'transaction_time.2'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 9bf7c228-4be7-4024-93a7-66d80138ffc9
+		summarizeBy: none
+		sourceColumn: transaction_time.2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Hora = HOUR(Transactions[transaction_time.2])
+		formatString: 0
+		lineageTag: e251dd70-eaab-4bc6-a96e-0647a0f39fe9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Transactions = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\User\Documents\Coffee_Shop_Sales_EDA\Coffee_Shop_Sales.xlsx"), null, true),
+				    Transactions_Sheet = Fonte{[Item="Transactions",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Transactions_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"transaction_id", type text}, {"transaction_date", type date}, {"transaction_time", type datetime}, {"transaction_qty", Int64.Type}, {"store_id", type text}, {"store_location", type text}, {"product_id", type text}, {"unit_price", type number}, {"product_category", type text}, {"product_type", type text}, {"product_detail", type text}}),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(Table.TransformColumnTypes(#"Tipo Alterado", {{"transaction_time", type text}}, "pt-BR"), "transaction_time", Splitter.SplitTextByDelimiter(" ", QuoteStyle.Csv), {"transaction_time.1", "transaction_time.2"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Dividir Coluna por Delimitador",{{"transaction_time.1", type date}, {"transaction_time.2", type time}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

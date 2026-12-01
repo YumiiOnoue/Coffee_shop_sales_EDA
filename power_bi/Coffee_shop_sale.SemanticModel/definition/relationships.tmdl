@@ -1,0 +1,9 @@
+relationship 362df930-62ed-4f90-b37a-2b7614a9c199
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Transactions.'transaction_time.1'
+	toColumn: LocalDateTable_bc76f278-1884-41d0-b157-bfd2ec285fea.Date
+
+relationship 424d957e-ce46-85d2-6dd4-222d108ccef0
+	fromColumn: Transactions.transaction_date
+	toColumn: dCalendario.Date
+

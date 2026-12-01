@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Coffee_shop_sale"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0855853a-a209-49d1-b73b-91c5f3d1dd4f"
+  }
+}
