@@ -1,0 +1,163 @@
+table dCalendario
+	lineageTag: ac48bab4-8eee-4fb7-aef0-b0e7a6ddbf64
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 5194ca25-b74a-49ef-bb83-a0235aab05e9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: cf24bde5-e825-4b49-9cc1-b20e8d64376c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Número'
+		formatString: 0
+		lineageTag: 1be5105f-06dc-42b8-9ca6-6872b42cfc89
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês Número]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Nome'
+		dataType: string
+		lineageTag: 4bc3dde9-4621-4433-8784-0d7e6da7f230
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês Nome]
+		sortByColumn: 'Mês Número'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Abrev'
+		lineageTag: 64898560-f71c-4aca-8b0a-2a4f086bb7d0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês Abrev]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano-Mês
+		dataType: string
+		lineageTag: a72bb316-b771-4098-8d5b-49efce5d9e72
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano-Mês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano
+		lineageTag: 0ce397d4-daac-40d6-9141-4a32d8e86c3c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês/Ano]
+		sortByColumn: Ano-Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 699fed67-568b-4f5a-b2a4-aa55fcdd14d8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestre Número'
+		formatString: 0
+		lineageTag: 34e23f0f-1f99-4352-87e0-7bc8a92e2cf7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre Número]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		formatString: 0
+		lineageTag: 5b5bba5a-d469-466d-b75d-d254ac3952d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana Número'
+		formatString: 0
+		lineageTag: b9a97a00-7439-4e20-89c0-9f0014aa755a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia da Semana Número]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		lineageTag: b681f132-a2c9-4e17-ad8a-10872f60f0ac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia da Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana Abrev'
+		lineageTag: 175782a6-52ec-4561-a228-895d0aaf1c88
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia da Semana Abrev]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Ano'
+		formatString: 0
+		lineageTag: 24bbfa6f-324d-4cdc-a564-e9cee38241a8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Semana do Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Útil'
+		lineageTag: 455f7958-9ae1-42ac-9d74-22fba93ab0b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia Útil]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = calculated
+		mode: import
+		source =
+				
+				VAR DataMin = DATE(YEAR(MIN(Transactions[transaction_date])), 1, 1)
+				VAR DataMax = DATE(YEAR(MAX(Transactions[transaction_date])), 12, 31)
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR(DataMin, DataMax),
+				    "Ano", YEAR([Date]),
+				    "Mês Número", MONTH([Date]),
+				    "Mês Nome", FORMAT([Date], "Mmmm", "pt-BR"),
+				    "Mês Abrev", UPPER(LEFT(FORMAT([Date], "mmm", "pt-BR"), 3)),
+				    "Ano-Mês", FORMAT([Date], "yyyy-mm"),
+				    "Mês/Ano", FORMAT([Date], "mmm/yy", "pt-BR"),
+				    "Trimestre", "T" & FORMAT([Date], "q"),
+				    "Trimestre Número", QUARTER([Date]),
+				    "Dia", DAY([Date]),
+				    "Dia da Semana Número", WEEKDAY([Date], 2), // 1 = Segunda, 7 = Domingo
+				    "Dia da Semana", FORMAT([Date], "dddd", "pt-BR"),
+				    "Dia da Semana Abrev", LEFT(FORMAT([Date], "ddd", "pt-BR"), 3),
+				    "Semana do Ano", WEEKNUM([Date], 2),
+				    "Dia Útil", IF(WEEKDAY([Date], 2) IN {6, 7}, "Não", "Sim")
+				)
+
+	annotation PBI_Id = 27dff4826ee34528992d9695afedf2f8
+
