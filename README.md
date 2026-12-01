@@ -1,85 +1,202 @@
-# ☕ Painel de Vendas da Cafeteria ☕
+# ☕ Coffee Shop Sales | Análise de Vendas
 
-## Objetivo do projeto
-Este projeto tem como objetivo analisar o desempenho de vendas de uma cafeteria com três unidades distintas, utilizando dados transacionais para gerar insights estratégicos. 
+Projeto de análise exploratória de dados e Business Intelligence desenvolvido para investigar o desempenho comercial de uma rede fictícia de cafeterias com três unidades em Nova York. A partir de dados transacionais, foram analisados padrões de vendas, desempenho de produtos, comportamento temporal e diferenças entre lojas, transformando dados em informações relevantes para a tomada de decisões.
 
-Por meio da criação de dashboards interativos no Power BI, buscamos compreender o comportamento das vendas ao longo do tempo, identificar os produtos mais lucrativos, os horários de maior movimento, e comparar o desempenho entre as lojas. 
+## Dashboard
 
-A análise visa gerando insights com os dados disponíveis e apoiar a tomada de decisões comerciais.
-- Os dados foram retirados do [Kaggle](https://www.kaggle.com/datasets/ahmedabbas757/coffee-sales)
+O projeto conta com um dashboard interativo desenvolvido no **Power BI**, que permite explorar os indicadores de vendas e comparar os resultados entre as unidades.
 
-## Premissas do negócio
-- O banco de dados possui 149.116 transações de três lojas (Hell's Kitchen, Astoria e Lower Manhattan). 
-- A média de produtos por transação é de 1,44 e no máximo 8 produtos. 
-- O maior preço único é de US$45 do café civete e preço mínimo é US$0,80 de quatro produtos (calda de caramelo, calda de chocolate, calda de avelã e calda sem açúcar sabor baunilha).
-- O período da análise é de janeiro a junho de 2023.
-- Não há valores nulos nos dados. Desta forma, não foi necessário fazer o tratamento dos dados.
+**[Acessar o dashboard interativo no Power BI](https://app.powerbi.com/view?r=eyJrIjoiYmMwMmQyNzgtMzJjMC00ZTViLThjNzAtYWRlODFhOGE0Y2E1IiwidCI6IjJlYjE0NDQ3LTQ0YWQtNDllZi04YjhmLTA5OWEzNTlhYjZkYSJ9)**
 
-## Resultados
-A análise descritiva da cafeteria foi realizada no Microsoft Power BI, clique nesse [link](https://app.powerbi.com/view?r=eyJrIjoiYmMwMmQyNzgtMzJjMC00ZTViLThjNzAtYWRlODFhOGE0Y2E1IiwidCI6IjJlYjE0NDQ3LTQ0YWQtNDllZi04YjhmLTA5OWEzNTlhYjZkYSJ9)
-para visualizar o dashboard.
+![Visão geral do dashboard](./imagens/visao_geral.png)
 
+![Visão das lojas](./imagens/visao_loja.png)
 
-<img src="imagens/visao_geral.jpeg" alt="Análise Geral" />
+![Visão por produto](./imagens/visao_produto.png)
 
+## Objetivo e perguntas de negócio
 
-## Conclusão
+O objetivo é compreender os padrões de vendas da cafeteria e identificar oportunidades de melhoria na gestão comercial.
 
-Com essa análise, podemos concluir que as vendas das três lojas estão em crescimento, com destaque para a unidade de Hell's Kitchen, que apresenta uma receita levemente superior em comparação às demais.
+A análise foi orientada pelas seguintes perguntas:
 
-Verifica-se também a necessidade de atenção ao horário de atendimento: a unidade de Astoria tem desempenho inferior de vendas em relação às outras duas, possivelmente devido ao menor tempo de funcionamento.
+- Como a receita e o volume de vendas se comportaram ao longo do período?
+- Quais categorias e produtos apresentam maior participação na receita?
+- Quais dias e horários concentram maior volume de vendas?
+- Qual é o desempenho de cada unidade em receita e ticket médio?
+- Quais produtos se destacam em cada loja?
 
-Outro ponto relevante é o desempenho dos produtos sustentáveis e orgânicos, que merecem destaque. Pode ser interessante investir em promoções ou programas de fidelidade focados nesses itens, aproveitando a preferência dos clientes.
+## Dados utilizados
 
-Quanto às categorias, a padaria mostra potencial de crescimento e pode se beneficiar de um maior investimento estratégico.
+O conjunto de dados foi obtido no Kaggle: [Coffee Shop Sales Dataset](https://www.kaggle.com/datasets/ahmedabbas757/coffee-sales).
 
-Por outro lado, produtos como Chili Mayan, Caramel Syrup, Brazilian Organic, Chocolate Chip Biscotti e Almond Croissant apresentam baixo desempenho e precisam de maior atenção estratégica, seja para reposicionamento, ajuste de preço ou revisão da oferta.
+| Característica | Descrição |
+|---|---|
+| Período | Janeiro a junho de 2023 |
+| Registros | 149.116 |
+| Unidades | 3 lojas |
+| Localidades | Hell's Kitchen, Astoria e Lower Manhattan |
+| Variáveis | 11 colunas |
 
+Entre as principais informações disponíveis estão data e horário da venda, quantidade de produtos, preço unitário, categoria, tipo e descrição do produto, além da identificação da loja.
 
-## Organização do Repositório
-```
+A variável `receita_total` foi criada a partir da multiplicação da quantidade vendida pelo preço unitário:
+
+`receita_total = transaction_qty × unit_price`
+
+## Ferramentas e tecnologias
+
+- **Python:** análise exploratória e preparação dos dados.
+- **Pandas:** manipulação, transformação e agregação dos dados.
+- **NumPy:** operações numéricas.
+- **Matplotlib e Seaborn:** visualização e análise gráfica.
+- **Jupyter Notebook:** documentação e execução das análises.
+- **Power BI:** modelagem, construção de indicadores e dashboard interativo.
+
+## Etapas da análise
+
+### 1. Preparação e qualidade dos dados
+
+- Importação e inspeção da base de vendas.
+- Verificação de tipos de dados, valores ausentes e duplicidades.
+- Validação da consistência entre identificadores e descrições de lojas e produtos.
+- Criação de variáveis derivadas para análise de receita e comportamento temporal.
+
+### 2. Análise geral de vendas
+
+- Receita total e quantidade de produtos vendidos.
+- Número de transações e ticket médio.
+- Distribuição dos valores de venda.
+- Evolução mensal da receita e do volume comercializado.
+
+### 3. Análise de produtos
+
+- Receita e quantidade vendida por categoria.
+- Identificação dos produtos com maior volume de vendas.
+- Comparação de desempenho por produto e tipo.
+- Análise dos produtos de maior receita em cada unidade.
+
+### 4. Análise temporal
+
+- Distribuição das vendas por dia da semana.
+- Identificação dos horários de maior movimento.
+- Comparação do volume e da receita ao longo dos meses.
+- Investigação dos padrões de vendas por período.
+
+### 5. Desempenho das unidades
+
+- Comparação da receita total entre as lojas.
+- Análise do número de transações e ticket médio.
+- Distribuição da receita por categoria em cada unidade.
+- Identificação dos produtos de destaque por loja.
+
+## Principais resultados
+
+A análise identificou alguns padrões relevantes no desempenho comercial:
+
+| Indicador | Resultado |
+|---|---:|
+| Receita total | US$ 698.812,33 |
+| Produtos vendidos | 214.470 |
+| Ticket médio geral | US$ 4,69 |
+| Receita em junho | US$ 166.485,88 |
+| Maior volume de vendas por hora | 10h — 26.713 produtos |
+
+### Desempenho das unidades
+
+Hell's Kitchen apresentou a maior receita total no período, enquanto Lower Manhattan registrou o maior ticket médio.
+
+| Unidade | Receita total | Ticket médio |
+|---|---:|---:|
+| Hell's Kitchen | US$ 236.511,17 | US$ 4,66 |
+| Astoria | US$ 232.243,91 | US$ 4,59 |
+| Lower Manhattan | US$ 230.057,25 | US$ 4,81 |
+
+### Categorias de destaque
+
+Coffee e Tea foram as categorias com maior receita no período, seguidas por Bakery e Drinking Chocolate.
+
+### Comportamento temporal
+
+O mês de junho apresentou a maior receita, enquanto o horário das 10h concentrou o maior volume de produtos vendidos. Esses resultados ajudam a identificar períodos relevantes para o planejamento de estoque e de operações.
+
+## Oportunidades de negócio
+
+Com base nos resultados, algumas possibilidades de investigação e ação são:
+
+- **Planejamento de estoque:** acompanhar a demanda por categoria e produto para orientar a reposição.
+- **Gestão operacional:** considerar os horários de maior volume de vendas no planejamento das equipes.
+- **Estratégia comercial:** avaliar oportunidades de combos e vendas complementares entre categorias.
+- **Gestão por unidade:** acompanhar diferenças de ticket médio, receita e mix de produtos para identificar oportunidades específicas em cada loja.
+
+As recomendações representam oportunidades de investigação e não estimativas de impacto financeiro.
+
+## Organização do repositório
+
+```text
+Coffee_shop_sales_EDA/
+│
 ├── data/
-|   └── Cofee_Shop_Sales.xlsx
-|
+│   └── Coffee_Shop_Sales.xlsx
+│
 ├── imagens/
-|   ├── visao_geral.png
-|   ├── visao_loja.png
+│   ├── visao_geral.jpeg
+│   ├── visao_loja.png
 │   └── visao_produto.png
+│
 ├── notebook/
 │   └── analise_exploratoria.ipynb
+│
 ├── power_BI/
-|   ├── Coffee_shop_sale.Report/
-|   ├── Coffee_shop_sale.SemanticModel/
+│   ├── Coffee_shop_sale.Report/
+│   ├── Coffee_shop_sale.SemanticModel/
 │   └── Coffee_shop_sale.pbip
+│
 ├── .gitignore
 └── README.md
-
 ```
 
 ## Como reproduzir o projeto
 
-Para explorar ou reproduzir o projeto localmente, siga as etapas:
+### Pré-requisitos
 
-1. **Clone o repositório**
-   ```bash
-   git clone https://github.com/YumiiOnoue/Coffee_shop_sales_EDA.git
-   ```
+- Python 3
+- Git
+- Jupyter Notebook ou Visual Studio Code
+- Power BI Desktop (para abrir o projeto do dashboard)
 
-2. **Acesse a pasta do projeto**
-   ```bash
-   cd Coffee_shop_sale
-   ```
+### 1. Clonar o repositório
 
-3. **Explore os dados**
-   
-   Os dados estão disponíveis na pasta `data/`.
+```bash
+git clone https://github.com/YumiiOnoue/Coffee_shop_sales_EDA.git
+```
 
-4. **Abra o projeto no Power BI Desktop**
-   
-   Acesse a pasta `power_BI/` e abra o arquivo `Coffee_shop_sale.pbip`.
+### 2. Acessar a pasta do projeto
 
-5. **Atualize os dados, se necessário**
-   
-   Verifique os caminhos das fontes de dados no Power Query e ajuste-os para o diretório local do repositório. Em seguida, atualize as consultas no Power BI.
+```bash
+cd Coffee_shop_sales_EDA
+```
 
-**Requisitos:** Power BI Desktop e Git. Para executar a análise exploratória, também é necessário Python com as bibliotecas utilizadas no notebook.
+### 3. Instalar as bibliotecas Python
+
+```bash
+pip install pandas numpy matplotlib seaborn openpyxl jupyter
+```
+
+### 4. Executar a análise exploratória
+
+Abra o notebook `notebook/analise_exploratoria.ipynb` no Jupyter Notebook ou Visual Studio Code e execute as células em sequência.
+
+O arquivo de dados está disponível em `data/Coffee_Shop_Sales.xlsx`.
+
+### 5. Abrir o dashboard
+
+Para explorar o dashboard localmente, abra o arquivo `power_BI/Coffee_shop_sale.pbip` no Power BI Desktop.
+
+Caso necessário, ajuste os caminhos das fontes de dados no Power Query para corresponder ao diretório local do projeto antes de atualizar os dados.
+
+## Limitações da análise
+
+O conjunto de dados contém informações de vendas, mas não apresenta custos operacionais ou custos de aquisição dos produtos. Por esse motivo, os resultados permitem avaliar receita e volume comercializado, mas não calcular lucro, margem ou rentabilidade.
+
+As conclusões também estão restritas ao período de janeiro a junho de 2023 e às três unidades contempladas na base.
